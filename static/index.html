@@ -1,0 +1,767 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKD CYBER GUARD</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080d1c;
+    color: #f1f5ff;
+    font-family: Arial, sans-serif;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #101832;
+    border-right: 1px solid #293454;
+    padding: 28px 18px;
+    flex-shrink: 0;
+}
+
+.logo {
+    color: #a78bfa;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+.menu-title {
+    color: #7583a7;
+    font-size: 11px;
+    margin: 25px 10px 12px;
+    letter-spacing: 1px;
+}
+
+.nav {
+    display: block;
+    width: 100%;
+    padding: 14px 12px;
+    margin-bottom: 8px;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    color: #cbd5e1;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.nav:hover, .nav.active {
+    background: #27345d;
+    color: white;
+}
+
+.content {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.topbar p {
+    color: #8f9bb9;
+    margin-top: 8px;
+}
+
+.online {
+    color: #4ade80;
+    font-size: 13px;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #24205c, #172d58);
+    border: 1px solid #45417e;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.welcome span {
+    color: #c4b5fd;
+}
+
+.welcome p {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.section-title {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #111c38;
+    border: 1px solid #2c3a60;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.card .symbol {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 13px;
+    color: #9caaca;
+    line-height: 1.5;
+}
+
+.scanner {
+    background: #111c38;
+    border: 1px solid #34436b;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.scanner label {
+    display: block;
+    margin-bottom: 12px;
+    color: #c4b5fd;
+    font-size: 13px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #465681;
+    background: #080d1c;
+    color: white;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.action {
+    background: linear-gradient(90deg, #7c3aed, #2563eb);
+    color: white;
+    border: 0;
+    padding: 15px 22px;
+    border-radius: 8px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.action:hover {
+    opacity: .85;
+}
+
+#resultat {
+    display: none;
+    background: #080d1c;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.module {
+    display: none;
+}
+
+footer {
+    color: #7785a5;
+    text-align: center;
+    font-size: 12px;
+    padding: 25px 5px;
+    margin-top: 25px;
+}
+
+footer strong {
+    color: #a78bfa;
+}
+
+@media(max-width: 750px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 18px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="logo">🛡 LKD CYBER GUARD</div>
+
+    <div class="menu-title">MENU PRINCIPAL</div>
+
+    <button class="nav active" onclick="ouvrir('dashboard',this)">
+        ◈ Tableau de bord
+    </button>
+
+    <button class="nav" onclick="ouvrir('scanner',this)">
+        🔗 Link Scanner
+    </button>
+
+    <button class="nav" onclick="ouvrir('ip',this)">
+        🌐 IP Analyzer
+    </button>
+
+    <button class="nav" onclick="ouvrir('dns',this)">
+        📡 DNS Analyzer
+    </button>
+
+    <button class="nav" onclick="ouvrir('phishing',this)">
+        🛡 Phishing Detector
+    </button>
+
+    <div class="menu-title">AUTRES</div>
+
+    <button class="nav" onclick="ouvrir('learning',this)">
+        📚 Learning Center
+    </button>
+
+    <button class="nav" onclick="ouvrir('reports',this)">
+        📊 Security Reports
+    </button>
+</aside>
+
+<main class="content">
+
+<div class="topbar">
+    <div>
+        <h2>Centre de sécurité</h2>
+        <p>Bienvenue dans votre espace de protection numérique.</p>
+    </div>
+    <div class="online">● SYSTÈME EN LIGNE</div>
+</div>
+
+<section id="dashboard" class="module" style="display:block">
+
+<div class="welcome">
+    <h1>Bienvenue sur <span>LKD CYBER GUARD</span></h1>
+    <p>
+        Votre centre intelligent d'analyse et de sensibilisation
+        à la cybersécurité. Analysez, comprenez et protégez.
+    </p>
+</div>
+
+<h3 class="section-title">Nos outils de sécurité</h3>
+
+<div class="cards">
+    <div class="card">
+        <div class="symbol">🔗</div>
+        <h3>Link Scanner</h3>
+        <p>Analyse indicative des adresses Web et de leurs caractéristiques.</p>
+    </div>
+
+    <div class="card">
+        <div class="symbol">🌐</div>
+        <h3>IP Analyzer</h3>
+        <p>Futur module d'analyse des adresses IP.</p>
+    </div>
+
+    <div class="card">
+        <div class="symbol">📡</div>
+        <h3>DNS Analyzer</h3>
+        <p>Futur module d'analyse des informations DNS.</p>
+    </div>
+
+    <div class="card">
+        <div class="symbol">🛡</div>
+        <h3>Phishing Detector</h3>
+        <p>Futur module de détection des indices de phishing.</p>
+    </div>
+</div>
+
+<h3 class="section-title">Scanner rapide</h3>
+
+<div class="scanner">
+    <label for="url">ENTREZ UNE ADRESSE WEB À ANALYSER</label>
+    <input id="url" type="text" placeholder="https://example.com">
+    <button class="action" onclick="analyser()">ANALYSER LE LIEN</button>
+    <div id="resultat"></div>
+</div>
+
+</section>
+
+<section id="scanner" class="module">
+    <h2 class="section-title">🔗 Link Scanner</h2>
+    <div class="scanner">
+        <label for="url2">ADRESSE WEB</label>
+        <input id="url2" type="text" placeholder="https://example.com">
+        <button class="action" onclick="analyser('url2')">ANALYSER</button>
+        <div id="resultat2"></div>
+    </div>
+</section>
+
+<section id="ip" class="module">
+    <h2 class="section-title">🌐 IP Analyzer</h2>
+
+    <div class="scanner">
+        <label for="adresse_ip">ENTREZ UNE ADRESSE IP</label>
+
+        <input
+            id="adresse_ip"
+            type="text"
+            placeholder="Exemple : 192.168.1.1"
+        >
+
+        <button class="action" onclick="analyserIP()">
+            ANALYSER L'ADRESSE IP
+        </button>
+
+        <div id="resultat_ip"></div>
+    </div>
+</section>
+<section id="dns" class="module">
+    <h2 class="section-title">📡 DNS Analyzer</h2>
+
+    <div class="scanner">
+        <label for="domaine_dns">ENTREZ UN NOM DE DOMAINE</label>
+
+        <input
+            id="domaine_dns"
+            type="text"
+            placeholder="Exemple : google.com"
+        >
+
+        <button class="action" onclick="analyserDNS()">
+            ANALYSER LE DOMAINE
+        </button>
+
+        <div id="resultat_dns"></div>
+    </div>
+</section>
+<section id="phishing" class="module">
+    <h2 class="section-title">🛡 Phishing Detector</h2>
+
+    <div class="scanner">
+        <label for="url_phishing">ENTREZ UNE ADRESSE WEB À VÉRIFIER</label>
+
+        <input
+            id="url_phishing"
+            type="text"
+            placeholder="https://example.com/login"
+        >
+
+        <button class="action" onclick="analyserPhishing()">
+            DÉTECTER LES INDICES DE PHISHING
+        </button>
+
+        <div id="resultat_phishing"></div>
+    </div>
+</section>
+
+<section id="learning" class="module">
+    <h2 class="section-title">📚 Learning Center</h2>
+    <div class="card">
+        <p>Un espace pour apprendre les bases de la cybersécurité.</p>
+    </div>
+</section>
+
+<section id="reports" class="module">
+    <h2 class="section-title">📊 Security Reports</h2>
+
+    <div class="card">
+        <h3>Centre des rapports de sécurité</h3>
+        <p>Consultez ici les résultats de vos différentes analyses.</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Link Scanner</h3>
+                <p>Rapports d'analyse des liens</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>IP Analyzer</h3>
+                <p>Rapports d'analyse des adresses IP</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>DNS Analyzer</h3>
+                <p>Rapports des enregistrements DNS</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Phishing Detector</h3>
+                <p>Rapports des indices de phishing</p>
+            </div>
+        </div>
+
+        <button class="action" onclick="chargerRapports()">
+            ACTUALISER LES RAPPORTS
+        </button>
+
+        <div id="liste_rapports"></div>
+    </div>
+</section>
+
+<footer>
+    Developed by <strong>LOGOSSOU Kokou Dieudonné</strong>
+    <p>Think. Analyze. Protect. — LKD CYBER GUARD</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+function ouvrir(id, bouton) {
+    document.querySelectorAll(".module").forEach(function(section) {
+        section.style.display = "none";
+    });
+
+    document.getElementById(id).style.display = "block";
+
+    document.querySelectorAll(".nav").forEach(function(nav) {
+        nav.classList.remove("active");
+    });
+
+    bouton.classList.add("active");
+}
+function enregistrerRapport(type, cible, resultat) {
+    const rapports = JSON.parse(
+        localStorage.getItem("lkd_rapports") || "[]"
+    );
+
+    rapports.push({
+        type: type,
+        cible: cible,
+        resultat: resultat,
+        date: new Date().toLocaleString("fr-FR")
+    });
+
+    localStorage.setItem("lkd_rapports", JSON.stringify(rapports));
+alert("Rapport enregistré !");
+}
+async function analyser(champ = "url") {
+    const adresse = document.getElementById(champ).value.trim();
+    const resultatId = champ === "url2" ? "resultat2" : "resultat";
+    const resultat = document.getElementById(resultatId);
+
+    if (!adresse) {
+        alert("Veuillez saisir une adresse Web.");
+        return;
+    }
+
+    resultat.style.display = "block";
+    resultat.textContent = "Analyse en cours...";
+
+    try {
+        const reponse = await fetch("/api/analyze", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({url: adresse})
+        });
+
+        const donnees = await reponse.json();
+
+        if (!reponse.ok || donnees.erreur) {
+            throw new Error(donnees.erreur || "Erreur pendant l'analyse.");
+        }
+
+        resultat.replaceChildren();
+
+        const titre = document.createElement("h3");
+        titre.textContent = "RÉSULTAT : " + donnees.niveau_de_risque;
+        resultat.appendChild(titre);
+
+        const domaine = document.createElement("p");
+        domaine.textContent = "Domaine : " + donnees.domaine;
+        resultat.appendChild(domaine);
+
+        const nombre = document.createElement("p");
+        nombre.textContent = "Nombre d'alertes : " + donnees.nombre_alertes;
+        resultat.appendChild(nombre);
+
+        (donnees.alertes || []).forEach(function(alerte) {
+            const ligne = document.createElement("p");
+            ligne.textContent = "⚠ " + alerte;
+            resultat.appendChild(ligne);
+        });
+
+        const avertissement = document.createElement("p");
+        avertissement.textContent = donnees.avertissement || "";
+        resultat.appendChild(avertissement);
+enregistrerRapport(
+    "Link Scanner",
+    adresse,
+    donnees.niveau_de_risque || "Analyse terminée"
+);
+
+    } catch (erreur) {
+        resultat.textContent = "Erreur : " + erreur.message;
+    }
+}
+async function analyserIP() {
+    const adresse = document.getElementById("adresse_ip").value.trim();
+    const resultat = document.getElementById("resultat_ip");
+
+    if (!adresse) {
+        alert("Veuillez saisir une adresse IP.");
+        return;
+    }
+
+    resultat.style.display = "block";
+    resultat.textContent = "Analyse de l'adresse IP en cours...";
+
+    try {
+        const reponse = await fetch("/api/analyze-ip", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({adresse_ip: adresse})
+        });
+
+        const donnees = await reponse.json();
+
+        resultat.replaceChildren();
+
+        if (!reponse.ok || !donnees.valide) {
+            resultat.textContent = donnees.erreur || "Adresse IP invalide.";
+            return;
+        }
+
+        const titre = document.createElement("h3");
+        titre.textContent = "ANALYSE RÉUSSIE";
+        resultat.appendChild(titre);
+
+        ["adresse_ip", "version", "categorie", "avertissement"].forEach(function(cle) {
+            const ligne = document.createElement("p");
+            ligne.textContent = cle.replace("_", " ") + " : " + donnees[cle];
+            resultat.appendChild(ligne);
+        });
+
+    } catch (erreur) {
+        resultat.textContent = "Erreur : " + erreur.message;
+    }
+}
+async function analyserDNS() {
+    const domaine = document.getElementById("domaine_dns").value.trim();
+    const resultat = document.getElementById("resultat_dns");
+
+    if (!domaine) {
+        alert("Veuillez saisir un nom de domaine.");
+        return;
+    }
+
+    resultat.style.display = "block";
+    resultat.textContent = "Analyse DNS en cours...";
+
+    try {
+        const reponse = await fetch("/api/analyze-dns", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({domaine: domaine})
+        });
+
+        const donnees = await reponse.json();
+
+        resultat.replaceChildren();
+
+        if (!reponse.ok || donnees.erreur) {
+            resultat.textContent = donnees.erreur || "Erreur pendant l'analyse DNS.";
+            return;
+        }
+
+        const titre = document.createElement("h3");
+        titre.textContent = "RÉSULTATS DNS : " + donnees.domaine;
+        resultat.appendChild(titre);
+
+        ["A", "AAAA", "MX", "NS", "TXT"].forEach(function(type) {
+            const bloc = document.createElement("div");
+            bloc.style.marginTop = "15px";
+
+            const nom = document.createElement("h4");
+            nom.textContent = "Enregistrements " + type;
+            bloc.appendChild(nom);
+
+            if (donnees[type] && donnees[type].length > 0) {
+                donnees[type].forEach(function(valeur) {
+                    const ligne = document.createElement("p");
+                    ligne.textContent = valeur;
+                    bloc.appendChild(ligne);
+                });
+            } else {
+                const ligne = document.createElement("p");
+                ligne.textContent = "Aucun enregistrement trouvé.";
+                bloc.appendChild(ligne);
+            }
+
+            resultat.appendChild(bloc);
+        });
+
+        const avertissement = document.createElement("p");
+        avertissement.style.marginTop = "18px";
+        avertissement.textContent = donnees.avertissement || "";
+        resultat.appendChild(avertissement);
+
+    } catch (erreur) {
+        resultat.textContent = "Erreur : " + erreur.message;
+    }
+}
+async function analyserPhishing() {
+    const adresse = document.getElementById("url_phishing").value.trim();
+    const resultat = document.getElementById("resultat_phishing");
+
+    if (!adresse) {
+        alert("Veuillez saisir une adresse Web.");
+        return;
+    }
+
+    resultat.style.display = "block";
+    resultat.textContent = "Analyse des indices de phishing en cours...";
+
+    try {
+        const reponse = await fetch("/api/analyze-phishing", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({url: adresse})
+        });
+
+        const donnees = await reponse.json();
+        resultat.replaceChildren();
+
+        if (!reponse.ok || !donnees.valide) {
+            resultat.textContent = donnees.erreur || "Erreur pendant l'analyse.";
+            return;
+        }
+
+        const titre = document.createElement("h3");
+        titre.textContent = donnees.niveau;
+        resultat.appendChild(titre);
+
+        const domaine = document.createElement("p");
+        domaine.textContent = "Domaine : " + donnees.domaine;
+        resultat.appendChild(domaine);
+
+        const score = document.createElement("p");
+        score.textContent = "Score indicatif : " + donnees.score_indicatif;
+        resultat.appendChild(score);
+
+        const sousTitre = document.createElement("h4");
+        sousTitre.textContent = "Indices détectés :";
+        resultat.appendChild(sousTitre);
+
+        if (donnees.alertes.length > 0) {
+            donnees.alertes.forEach(function(alerte) {
+                const ligne = document.createElement("p");
+                ligne.textContent = "• " + alerte;
+                resultat.appendChild(ligne);
+            });
+        } else {
+            const ligne = document.createElement("p");
+            ligne.textContent = "Aucun indice suspect détecté.";
+            resultat.appendChild(ligne);
+        }
+
+        const avertissement = document.createElement("p");
+        avertissement.textContent = donnees.avertissement;
+        resultat.appendChild(avertissement);
+
+    } catch (erreur) {
+        resultat.textContent = "Erreur : " + erreur.message;
+    }
+}
+function chargerRapports() {
+    const zone = document.getElementById("liste_rapports");
+
+    const rapports = JSON.parse(
+        localStorage.getItem("lkd_rapports") || "[]"
+    );
+
+    zone.replaceChildren();
+
+    const titre = document.createElement("h3");
+    titre.textContent = "HISTORIQUE DES ANALYSES";
+    zone.appendChild(titre);
+
+    if (rapports.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = "Aucun rapport enregistré pour le moment.";
+        zone.appendChild(message);
+        return;
+    }
+
+    rapports.slice().reverse().forEach(function(rapport) {
+        const bloc = document.createElement("div");
+        bloc.className = "card";
+
+        const type = document.createElement("h4");
+        type.textContent = rapport.type;
+        bloc.appendChild(type);
+
+        const cible = document.createElement("p");
+        cible.textContent = "Élément analysé : " + rapport.cible;
+        bloc.appendChild(cible);
+
+        const resultat = document.createElement("p");
+        resultat.textContent = "Résultat : " + rapport.resultat;
+        bloc.appendChild(resultat);
+
+        const date = document.createElement("p");
+        date.textContent = "Date : " + rapport.date;
+        bloc.appendChild(date);
+
+        zone.appendChild(bloc);
+    });
+}
+</script>
+
+</body>
+</html>
